@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dev-dist/
+test-results/
+playwright-report/
+supabase/.temp/
+supabase/.branches/
+
+# personal / secrets — never in the repo
+app-product-brief.md
+.env.local
+.supabase-db-password
+.claude/

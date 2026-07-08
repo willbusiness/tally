@@ -1,0 +1,152 @@
+/* ---------------------------------------------------------------------------
+   Tally — design tokens.
+   Identity: precision instrument. Graphite surfaces, hairline rules, one
+   phosphor-amber accent. Numerals are telemetry (mono, tabular); the coach
+   voice is the single human register (serif italic). No red anywhere, ever.
+--------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../assets/fonts/space-grotesk-300-700-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-mono-400-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-mono-600-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/instrument-serif-400-italic-latin.woff2') format('woff2');
+}
+
+:root {
+  /* Type */
+  --font-ui: 'Space Grotesk', -apple-system, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+  --font-voice: 'Instrument Serif', Georgia, serif;
+
+  --text-xs: 0.6875rem; /* 11 — mono labels */
+  --text-sm: 0.8125rem; /* 13 — secondary */
+  --text-base: 0.9375rem; /* 15 — body */
+  --text-md: 1.0625rem; /* 17 — condition rows */
+  --text-lg: 1.375rem; /* 22 — section/date */
+  --text-voice: 1.5rem; /* 24 — the coach line */
+  --text-xl: 2.125rem; /* 34 — big numerals */
+
+  --track: 0.08em; /* mono label letter-spacing */
+
+  /* Space (4px base) */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.25rem;
+  --s6: 1.5rem;
+  --s8: 2rem;
+  --s10: 2.5rem;
+  --s12: 3rem;
+
+  /* Shape */
+  --r-sm: 4px;
+  --r-md: 10px;
+  --r-lg: 16px;
+
+  /* Motion */
+  --t-fast: 120ms;
+  --t-med: 180ms;
+  --t-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Dark instrument (default) */
+  --bg0: #0b0c0e;
+  --bg1: #121317;
+  --bg2: #1a1c22;
+  --bg3: #23262e;
+  --line: rgba(235, 235, 245, 0.07);
+  --line-strong: rgba(235, 235, 245, 0.16);
+  --ink: #e9e7e2;
+  --ink-dim: #94939b;
+  --ink-faint: #5c5b63;
+  --accent: #f0a63c;
+  --accent-ink: #14100a; /* text on full accent */
+  --accent-glow: rgba(240, 166, 60, 0.16);
+  --accent-soft: rgba(240, 166, 60, 0.09);
+
+  /* Heat ramp — graphite to amber. Blank days get --heat-blank (identical
+     for past and future: blank is neutral). */
+  --heat-blank: rgba(235, 235, 245, 0.045);
+  --heat-1: rgba(240, 166, 60, 0.22);
+  --heat-2: rgba(240, 166, 60, 0.45);
+  --heat-3: rgba(240, 166, 60, 0.7);
+  --heat-won: #f0a63c;
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg0: #f2f1ed;
+    --bg1: #faf9f6;
+    --bg2: #ffffff;
+    --bg3: #eceae4;
+    --line: rgba(23, 24, 27, 0.08);
+    --line-strong: rgba(23, 24, 27, 0.18);
+    --ink: #1b1c20;
+    --ink-dim: #6d6c74;
+    --ink-faint: #a3a2aa;
+    --accent: #c07a10;
+    --accent-ink: #fff8ec;
+    --accent-glow: rgba(192, 122, 16, 0.14);
+    --accent-soft: rgba(192, 122, 16, 0.09);
+    --heat-blank: rgba(23, 24, 27, 0.05);
+    --heat-1: rgba(192, 122, 16, 0.2);
+    --heat-2: rgba(192, 122, 16, 0.42);
+    --heat-3: rgba(192, 122, 16, 0.68);
+    --heat-won: #c07a10;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light'] {
+  --bg0: #f2f1ed;
+  --bg1: #faf9f6;
+  --bg2: #ffffff;
+  --bg3: #eceae4;
+  --line: rgba(23, 24, 27, 0.08);
+  --line-strong: rgba(23, 24, 27, 0.18);
+  --ink: #1b1c20;
+  --ink-dim: #6d6c74;
+  --ink-faint: #a3a2aa;
+  --accent: #c07a10;
+  --accent-ink: #fff8ec;
+  --accent-glow: rgba(192, 122, 16, 0.14);
+  --accent-soft: rgba(192, 122, 16, 0.09);
+  --heat-blank: rgba(23, 24, 27, 0.05);
+  --heat-1: rgba(192, 122, 16, 0.2);
+  --heat-2: rgba(192, 122, 16, 0.42);
+  --heat-3: rgba(192, 122, 16, 0.68);
+  --heat-won: #c07a10;
+  color-scheme: light;
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+      }
+      .icon {
+        width: 512px;
+        height: 512px;
+        background: radial-gradient(360px 360px at 50% 38%, #16181d, #0b0c0e 78%);
+        display: grid;
+        place-items: center;
+      }
+      .icon.maskable svg {
+        transform: scale(0.72);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="icon" id="icon">
+      <svg width="300" height="300" viewBox="0 0 100 100">
+        <g
+          stroke="#f0a63c"
+          stroke-width="7.5"
+          stroke-linecap="round"
+          fill="none"
+        >
+          <line x1="22" y1="22" x2="20" y2="78" />
+          <line x1="41" y1="21" x2="39" y2="77" />
+          <line x1="60" y1="22" x2="58" y2="78" />
+          <line x1="79" y1="21" x2="77" y2="77" />
+          <line x1="8" y1="66" x2="92" y2="32" stroke="#e9e7e2" stroke-width="7" />
+        </g>
+      </svg>
+    </div>
+    <script>
+      if (location.hash === '#maskable') document.getElementById('icon').classList.add('maskable')
+    </script>
+  </body>
+</html>
